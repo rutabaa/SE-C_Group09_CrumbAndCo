@@ -518,6 +518,14 @@ main {
   font-weight: 700;
   color: var(--accent-caramel);
 }
+/* Rounded category cards only */
+.category-grid .arch-card {
+  border-radius: 18px;
+}
+
+.category-grid .arch-card-media {
+  border-radius: 12px;
+}
 
 /* ==========================================================================
    Webpage 2 — Menu Page
@@ -785,19 +793,23 @@ main {
   flex-direction: column;
 }
 
+
 .cake-art {
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  background-color: var(--bg-cream);
+  background-color: var(--bg-surface);
+  padding: 10px;
 }
 
 .cake-art img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: 12px;
   transition: transform 0.35s ease;
 }
+
 
 .cake-card:hover .cake-art img {
   transform: scale(1.05);
@@ -1099,3 +1111,8 @@ main {
     max-width: none;
   }
 }
+.cake-name {
+  padding-left: 12px;
+}
+
+
