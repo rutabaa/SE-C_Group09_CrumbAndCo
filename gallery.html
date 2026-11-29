@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crumb &amp; Co. — Gallery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .gallery-intro-note {
+      margin: 0 0 22px;
+      max-width: 680px;
+      font-size: 0.98rem;
+      color: var(--ink-secondary);
+      line-height: 1.65;
+    }
+
+    .gallery-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .gallery-toolbar .filter-tabs {
+      margin-bottom: 0;
+    }
+
+    .gallery-count {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-card {
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .gallery-card[hidden] {
+      display: none;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-strong);
+    }
+
+    .gallery-media {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background-color: var(--bg-cream);
+    }
+
+    .gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .gallery-card:hover .gallery-media img {
+      transform: scale(1.05);
+    }
+
+    .gallery-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .gallery-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.16rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .gallery-tag {
+      flex-shrink: 0;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background-color: var(--bg-cream);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-caramel);
+    }
+
+    @media (max-width: 900px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .gallery-body {
+        padding: 14px 16px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M9 21h22l-3 13H12L9 21z" fill="#e9c89b" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M7 20c0-4 3-7 6-7 1-4 4-7 7-7s6 3 7 7c3 0 6 3 6 7 0 2-2 3-4 3H11c-2 0-4-1-4-3z" fill="#f7d6d9" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="20" cy="6" r="2.5" fill="#d87b86" stroke="#3b2416" stroke-width="1.5"/>
+          <line x1="15" y1="21" x2="16" y2="34" stroke="#3b2416" stroke-width="1.5"/>
+          <line x1="20" y1="21" x2="20" y2="34" stroke="#3b2416" stroke-width="1.5"/>
+          <line x1="25" y1="21" x2="24" y2="34" stroke="#3b2416" stroke-width="1.5"/>
+        </svg>
+        <span>Crumb &amp; Co.</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html" class="active">Gallery</a></li>
+          <li><a href="reviews.html">Reviews</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="menu.html#menu-search" id="header-search-btn" class="icon-btn header-search-btn" aria-label="Search Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+          </svg>
+        </a>
+
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+
+        <a href="cart.html" class="icon-btn" aria-label="Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/>
+          </svg>
+          <span id="cart-badge" class="cart-badge is-empty">0</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="reviews.html">Reviews</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header-row">
+        <a href="index.html" class="back-link" aria-label="Back to Home">&larr;</a>
+        <div>
+          <h1 class="page-title">Gallery</h1>
+          <p class="page-subtitle">A closer look at our freshly baked cakes, breads, cupcakes, and croissants</p>
+        </div>
+      </div>
+
+      <p class="gallery-intro-note">
+        Browse our small-batch creations straight from the Crumb &amp; Co. ovens. Select a category below to explore individual bakes by style.
+      </p>
+
+      <!-- Category Filters -->
+      <div class="gallery-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Gallery categories">
+          <button type="button" class="filter-tab is-active" data-gallery-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-tab" data-gallery-filter="cakes" aria-pressed="false">Cakes</button>
+          <button type="button" class="filter-tab" data-gallery-filter="bread" aria-pressed="false">Bread</button>
+          <button type="button" class="filter-tab" data-gallery-filter="cupcakes" aria-pressed="false">Cupcakes</button>
+          <button type="button" class="filter-tab" data-gallery-filter="croissants" aria-pressed="false">Croissants</button>
+        </div>
+        <p id="gallery-count" class="gallery-count" aria-live="polite">Showing 13 items</p>
+      </div>
+
+      <!-- Gallery Grid -->
+      <section class="gallery-grid" aria-label="Bakery product gallery">
+        <!-- Cakes -->
+        <article class="gallery-card" data-category="cakes">
+          <div class="gallery-media">
+            <img src="images/berry-cake.jpg" alt="Strawberry Cake">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Strawberry Cake</h2>
+            <span class="gallery-tag">Cakes</span>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="cakes">
+          <div class="gallery-media">
+            <img src="images/chocolate-fudge-cake.jpg" alt="Chocolate Fudge Cake">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Chocolate Fudge Cake</h2>
+            <span class="gallery-tag">Cakes</span>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="cakes">
+          <div class="gallery-media">
+            <img src="images/vanilla-cake.jpg" alt="Vanilla Cake">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Vanilla Cake</h2>
+            <span class="gallery-tag">Cakes</span>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="cakes">
+          <div class="gallery-media">
+            <img src="images/german-fudge-cake.jpg" alt="German Fudge Cake">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">German Fudge Cake</h2>
+            <span class="gallery-tag">Cakes</span>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="cakes">
+          <div class="gallery-media">
+            <img src="images/red-velvet-cake.jpg" alt="Red Velvet Cake">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Red Velvet Cake</h2>
+            <span class="gallery-tag">Cakes</span>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="cakes">
+          <div class="gallery-media">
+            <img src="images/mousse-cake.jpg" alt="Chocolate Mousse Cake">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Mousse Cake</h2>
+            <span class="gallery-tag">Cakes</span>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="cakes">
+          <div class="gallery-media">
+            <img src="images/cheese-cake.jpg" alt="Classic Cheesecake">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Cheesecake</h2>
+            <span class="gallery-tag">Cakes</span>
+          </div>
+        </article>
+
+        <!-- Bread -->
+        <article class="gallery-card" data-category="bread">
+          <div class="gallery-media">
+            <img src="images/artisan-bread.jpg" alt="Artisan Sourdough Loaf">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Artisan Sourdough</h2>
+            <span class="gallery-tag">Bread</span>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="bread">
+          <div class="gallery-media">
+            <img src="images/baguette.jpg" alt="Crusty French Baguette">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">French Baguette</h2>
+            <span class="gallery-tag">Bread</span>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="bread">
+          <div class="gallery-media">
+            <img src="images/milk-bread.jpg" alt="Soft Golden Milk Bread">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Milk Bread</h2>
+            <span class="gallery-tag">Bread</span>
+          </div>
+        </article>
+
+        <article class="gallery-card" data-category="bread">
+          <div class="gallery-media">
+            <img src="images/wholewheat-bread.jpg" alt="Wholewheat Artisan Loaf">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Wholewheat Bread</h2>
+            <span class="gallery-tag">Bread</span>
+          </div>
+        </article>
+
+        <!-- Cupcakes -->
+        <article class="gallery-card" data-category="cupcakes">
+          <div class="gallery-media">
+            <img src="images/cupcake.jpg" alt="Frosted Artisan Cupcakes">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Frosted Cupcakes</h2>
+            <span class="gallery-tag">Cupcakes</span>
+          </div>
+        </article>
+
+        <!-- Croissants -->
+        <article class="gallery-card" data-category="croissants">
+          <div class="gallery-media">
+            <img src="images/croissants.jpg" alt="Flaky Butter Croissants">
+          </div>
+          <div class="gallery-body">
+            <h2 class="gallery-title">Butter Croissants</h2>
+            <span class="gallery-tag">Croissants</span>
+          </div>
+        </article>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Crumb &amp; Co. | All Rights Reserved</span>
+      <span class="footer-tagline">Small-batch patisserie &amp; artisan bakery</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const filterButtons = Array.from(document.querySelectorAll("[data-gallery-filter]"));
+      const cards = Array.from(document.querySelectorAll(".gallery-card"));
+      const countEl = document.getElementById("gallery-count");
+      if (filterButtons.length === 0 || cards.length === 0) return;
+
+      function applyCategory(category) {
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const cardCategory = (card.getAttribute("data-category") || "").toLowerCase();
+          const shouldShow = category === "all" || cardCategory === category;
+          card.hidden = !shouldShow;
+          if (shouldShow) {
+            visibleCount += 1;
+          }
+        });
+
+        filterButtons.forEach((btn) => {
+          const isMatch = btn.getAttribute("data-gallery-filter") === category;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-pressed", String(isMatch));
+        });
+
+        if (countEl) {
+          countEl.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "item" : "items"}`;
+        }
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const initialCategory = (params.get("category") || "all").toLowerCase();
+      const validCategories = filterButtons.map((btn) => btn.getAttribute("data-gallery-filter"));
+      applyCategory(validCategories.includes(initialCategory) ? initialCategory : "all");
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const selected = btn.getAttribute("data-gallery-filter") || "all";
+          applyCategory(selected);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

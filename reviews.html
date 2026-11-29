@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crumb &amp; Co. — Reviews</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .reviews-summary-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      padding: 26px 28px;
+      margin-bottom: 26px;
+      background: linear-gradient(145deg, #fffdf9 0%, #f6ede1 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .summary-stats {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .summary-score {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink-primary);
+    }
+
+    .summary-score-max {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .summary-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .summary-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 1.15rem;
+      line-height: 1;
+      color: var(--accent-caramel);
+    }
+
+    .summary-count {
+      margin: 0;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Inline Write a Review Form */
+    .review-form-panel {
+      margin-bottom: 28px;
+      padding: 28px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+    }
+
+    .review-form-panel[hidden] {
+      display: none;
+    }
+
+    .review-form-title {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .review-form-note {
+      margin: 0 0 22px;
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .form-group {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    .form-required {
+      color: var(--accent-berry);
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink-primary);
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .form-control:focus {
+      background-color: var(--bg-surface);
+      border-color: var(--accent-caramel);
+      box-shadow: 0 0 0 4px rgba(184, 122, 68, 0.16);
+    }
+
+    .form-control.is-invalid {
+      border-color: var(--accent-berry);
+      background-color: #fff8f8;
+    }
+
+    textarea.form-control {
+      min-height: 115px;
+      resize: vertical;
+    }
+
+    .star-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+      padding: 6px 10px;
+      background-color: var(--bg-page);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .star-picker.is-invalid {
+      border-color: var(--accent-berry);
+      background-color: #fff8f8;
+    }
+
+    .star-btn {
+      padding: 2px 4px;
+      background: transparent;
+      border: none;
+      font-size: 1.65rem;
+      line-height: 1;
+      color: rgba(42, 25, 17, 0.22);
+      cursor: pointer;
+      transition: transform 0.12s ease, color 0.15s ease;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .star-btn.is-filled {
+      color: var(--accent-caramel);
+    }
+
+    .star-picker-hint {
+      margin-left: 6px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .field-error {
+      min-height: 16px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--accent-berry);
+    }
+
+    .form-actions {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter Toolbar */
+    .reviews-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .reviews-toolbar .filter-tabs {
+      margin-bottom: 0;
+    }
+
+    .reviews-visible-count {
+      margin: 0;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* Review Cards Grid */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .review-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 22px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .review-card[hidden] {
+      display: none;
+    }
+
+    .review-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .review-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .reviewer-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--bg-warm);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-espresso);
+    }
+
+    .reviewer-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .review-date {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    .review-stars {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--accent-caramel);
+    }
+
+    .review-stars .star-dim {
+      color: rgba(42, 25, 17, 0.2);
+    }
+
+    .review-body {
+      margin: 0;
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+    }
+
+    .reviews-empty {
+      margin-top: 16px;
+      padding: 30px;
+      text-align: center;
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--ink-muted);
+    }
+
+    .reviews-empty[hidden] {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .reviews-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .reviews-summary-card,
+      .review-form-panel {
+        padding: 20px 18px;
+      }
+
+      .reviews-summary-card .btn,
+      .form-actions .btn {
+        width: 100%;
+      }
+
+      .reviews-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <svg class="brand-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+          <path d="M9 21h22l-3 13H12L9 21z" fill="#e9c89b" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M7 20c0-4 3-7 6-7 1-4 4-7 7-7s6 3 7 7c3 0 6 3 6 7 0 2-2 3-4 3H11c-2 0-4-1-4-3z" fill="#f7d6d9" stroke="#3b2416" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="20" cy="6" r="2.5" fill="#d87b86" stroke="#3b2416" stroke-width="1.5"/>
+          <line x1="15" y1="21" x2="16" y2="34" stroke="#3b2416" stroke-width="1.5"/>
+          <line x1="20" y1="21" x2="20" y2="34" stroke="#3b2416" stroke-width="1.5"/>
+          <line x1="25" y1="21" x2="24" y2="34" stroke="#3b2416" stroke-width="1.5"/>
+        </svg>
+        <span>Crumb &amp; Co.</span>
+      </a>
+
+      <nav aria-label="Main navigation">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="menu.html">Menu</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="reviews.html" class="active">Reviews</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a href="menu.html#menu-search" id="header-search-btn" class="icon-btn header-search-btn" aria-label="Search Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+          </svg>
+        </a>
+
+        <button type="button" id="menu-toggle" class="icon-btn menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-nav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+
+        <a href="cart.html" class="icon-btn" aria-label="Shopping Cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="18" cy="20" r="1.5"/>
+            <path d="M2 3h3l2.6 12.2a1 1 0 0 0 1 .8h9.7a1 1 0 0 0 1-.8L21 7H6"/>
+          </svg>
+          <span id="cart-badge" class="cart-badge is-empty">0</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="mobile-nav" class="mobile-nav">
+      <ul class="mobile-nav-list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="reviews.html" class="active">Reviews</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <div class="container">
+      <div class="page-header-row">
+        <a href="index.html" class="back-link" aria-label="Back to Home">&larr;</a>
+        <div>
+          <h1 class="page-title">Customer Reviews</h1>
+          <p class="page-subtitle">Kind words from our bakery guests and celebration cake customers</p>
+        </div>
+      </div>
+
+      <!-- Summary & Write a Review Action -->
+      <section class="reviews-summary-card" aria-label="Overall rating summary">
+        <div class="summary-stats">
+          <div class="summary-score">
+            <span id="average-rating">4.8</span>
+            <span class="summary-score-max">/ 5</span>
+          </div>
+          <div class="summary-meta">
+            <div id="summary-stars" class="summary-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <p id="total-reviews-count" class="summary-count">Based on 6 reviews</p>
+          </div>
+        </div>
+        <button type="button" id="open-review-form-btn" class="btn btn-primary" aria-expanded="false" aria-controls="review-form-panel">
+          Write a Review
+        </button>
+      </section>
+
+      <!-- Inline Write a Review Form -->
+      <section id="review-form-panel" class="review-form-panel" aria-labelledby="review-form-heading" hidden>
+        <h2 id="review-form-heading" class="review-form-title">Share Your Experience</h2>
+        <p class="review-form-note">Tell us what you tried from Crumb &amp; Co. Fields marked with <span class="form-required">*</span> are required.</p>
+
+        <form id="review-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="reviewer-name" class="form-label">Your Name <span class="form-required">*</span></label>
+              <input type="text" id="reviewer-name" name="reviewerName" class="form-control" placeholder="e.g., Zara Ahmed" maxlength="60" required>
+              <span id="error-reviewer-name" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <span id="star-rating-label" class="form-label">Star Rating <span class="form-required">*</span></span>
+              <div id="star-picker" class="star-picker" role="radiogroup" aria-labelledby="star-rating-label">
+                <button type="button" class="star-btn" data-rating="1" role="radio" aria-checked="false" aria-label="1 star">&#9733;</button>
+                <button type="button" class="star-btn" data-rating="2" role="radio" aria-checked="false" aria-label="2 stars">&#9733;</button>
+                <button type="button" class="star-btn" data-rating="3" role="radio" aria-checked="false" aria-label="3 stars">&#9733;</button>
+                <button type="button" class="star-btn" data-rating="4" role="radio" aria-checked="false" aria-label="4 stars">&#9733;</button>
+                <button type="button" class="star-btn" data-rating="5" role="radio" aria-checked="false" aria-label="5 stars">&#9733;</button>
+                <span id="star-picker-hint" class="star-picker-hint">Select a rating</span>
+              </div>
+              <span id="error-star-rating" class="field-error" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="review-text" class="form-label">Your Review <span class="form-required">*</span></label>
+              <textarea id="review-text" name="reviewText" class="form-control" placeholder="Share what you loved about our cakes, breads, or pastries..." maxlength="500" required></textarea>
+              <span id="error-review-text" class="field-error" aria-live="polite"></span>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit Review</button>
+            <button type="button" id="cancel-review-btn" class="btn btn-secondary">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Rating Filter & Count -->
+      <div class="reviews-toolbar">
+        <div class="filter-tabs" role="tablist" aria-label="Filter reviews by rating">
+          <button type="button" class="filter-tab is-active" data-rating-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-tab" data-rating-filter="5" aria-pressed="false">5 Stars</button>
+          <button type="button" class="filter-tab" data-rating-filter="4" aria-pressed="false">4 Stars</button>
+          <button type="button" class="filter-tab" data-rating-filter="3-or-less" aria-pressed="false">3 Stars &amp; Below</button>
+        </div>
+        <p id="reviews-visible-count" class="reviews-visible-count" aria-live="polite">Showing 6 reviews</p>
+      </div>
+
+      <!-- Review Cards Grid -->
+      <section id="reviews-grid" class="reviews-grid" aria-label="Customer reviews list"></section>
+
+      <div id="reviews-empty" class="reviews-empty" hidden>
+        No reviews match this star rating yet. Select &ldquo;All&rdquo; or be the first to write one!
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>&copy; 2026 Crumb &amp; Co. | All Rights Reserved</span>
+      <span class="footer-tagline">Small-batch patisserie &amp; artisan bakery</span>
+    </div>
+  </footer>
+
+  <!-- Pop-up Toast -->
+  <div id="review-toast" class="toast" role="status" aria-live="polite">
+    <p class="toast-title">&#10003; Review Posted</p>
+    <p id="review-toast-message" class="toast-message">Thank you for sharing your feedback!</p>
+  </div>
+
+  <script src="js/main.js"></script>
+  <script>
+    (function () {
+      const REVIEWS_STORAGE_KEY = "crumbAndCoReviews";
+
+      const DEFAULT_REVIEWS = [
+        {
+          name: "Ayesha Siddiqui",
+          rating: 5,
+          date: "Recent Guest",
+          text: "Ordered the Chocolate Fudge Cake for my sister's birthday and everyone asked where it came from. Rich cocoa flavor, soft sponge, and not overly sweet."
+        },
+        {
+          name: "Hamza Tariq",
+          rating: 5,
+          date: "Morning Regular",
+          text: "The butter croissants come out warm with crisp, flaky layers that taste straight out of a European patisserie. Easily my favorite weekend breakfast stop."
+        },
+        {
+          name: "Mariam Raza",
+          rating: 5,
+          date: "Celebration Order",
+          text: "The Strawberry Cake was light, airy, and topped with genuinely fresh berries. Packaging was neat and our custom message looked handwritten and elegant."
+        },
+        {
+          name: "Bilal Qureshi",
+          rating: 4,
+          date: "Bread Lover",
+          text: "The artisan sourdough loaf has a wonderfully crackly crust and chewy crumb. It stayed fresh for two days and made incredible toasted sandwiches."
+        },
+        {
+          name: "Sana Mahmood",
+          rating: 5,
+          date: "Repeat Customer",
+          text: "Picked up a box of frosted cupcakes and Red Velvet slices for an office get-together. Every single box was cleared in ten minutes!"
+        },
+        {
+          name: "Usman Farooq",
+          rating: 5,
+          date: "Pastry Fan",
+          text: "Warm, inviting atmosphere and consistently fresh bakes. Their almond pastries and milk bread never disappoint whenever we visit in the evening."
+        }
+      ];
+
+      const openFormBtn = document.getElementById("open-review-form-btn");
+      const cancelFormBtn = document.getElementById("cancel-review-btn");
+      const formPanel = document.getElementById("review-form-panel");
+      const reviewForm = document.getElementById("review-form");
+
+      const nameInput = document.getElementById("reviewer-name");
+      const textInput = document.getElementById("review-text");
+      const starPicker = document.getElementById("star-picker");
+      const starButtons = Array.from(document.querySelectorAll(".star-btn"));
+      const starHint = document.getElementById("star-picker-hint");
+
+      const errorName = document.getElementById("error-reviewer-name");
+      const errorRating = document.getElementById("error-star-rating");
+      const errorText = document.getElementById("error-review-text");
+
+      const avgEl = document.getElementById("average-rating");
+      const summaryStarsEl = document.getElementById("summary-stars");
+      const totalCountEl = document.getElementById("total-reviews-count");
+      const visibleCountEl = document.getElementById("reviews-visible-count");
+      const filterTabs = Array.from(document.querySelectorAll("[data-rating-filter]"));
+      const reviewsGrid = document.getElementById("reviews-grid");
+      const emptyState = document.getElementById("reviews-empty");
+
+      const toast = document.getElementById("review-toast");
+      const toastMsg = document.getElementById("review-toast-message");
+
+      let selectedRating = 0;
+      let activeFilter = "all";
+      let toastTimer = null;
+      let submittedReviews = readStoredReviews();
+
+      function readStoredReviews() {
+        try {
+          const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          if (!Array.isArray(parsed)) return [];
+          return parsed.filter((item) => (
+            item &&
+            typeof item.name === "string" &&
+            typeof item.text === "string" &&
+            Number(item.rating) >= 1 &&
+            Number(item.rating) <= 5
+          ));
+        } catch {
+          return [];
+        }
+      }
+
+      function saveStoredReviews(reviews) {
+        try {
+          localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviews));
+        } catch {
+          // Ignore storage errors in restricted browser contexts
+        }
+      }
+
+      function getAllReviews() {
+        return submittedReviews.concat(DEFAULT_REVIEWS);
+      }
+
+      function showToast(message) {
+        if (!toast || !toastMsg) return;
+        toastMsg.textContent = message;
+        toast.classList.add("is-visible");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove("is-visible");
+        }, 3200);
+      }
+
+      function paintStars(ratingValue) {
+        starButtons.forEach((btn) => {
+          const val = Number(btn.getAttribute("data-rating"));
+          btn.classList.toggle("is-filled", val <= ratingValue);
+        });
+      }
+
+      function setSelectedRating(ratingValue) {
+        selectedRating = ratingValue;
+        paintStars(selectedRating);
+        starButtons.forEach((btn) => {
+          const val = Number(btn.getAttribute("data-rating"));
+          btn.setAttribute("aria-checked", String(val === selectedRating));
+        });
+        if (starHint) {
+          starHint.textContent = selectedRating > 0
+            ? `${selectedRating} ${selectedRating === 1 ? "star" : "stars"} selected`
+            : "Select a rating";
+        }
+        if (selectedRating > 0) {
+          starPicker.classList.remove("is-invalid");
+          if (errorRating) errorRating.textContent = "";
+        }
+      }
+
+      function clearValidation() {
+        nameInput.classList.remove("is-invalid");
+        textInput.classList.remove("is-invalid");
+        starPicker.classList.remove("is-invalid");
+        if (errorName) errorName.textContent = "";
+        if (errorRating) errorRating.textContent = "";
+        if (errorText) errorText.textContent = "";
+      }
+
+      function openForm() {
+        formPanel.hidden = false;
+        openFormBtn.setAttribute("aria-expanded", "true");
+        nameInput.focus();
+      }
+
+      function closeForm() {
+        formPanel.hidden = true;
+        openFormBtn.setAttribute("aria-expanded", "false");
+        reviewForm.reset();
+        setSelectedRating(0);
+        clearValidation();
+      }
+
+      function createReviewCard(review) {
+        const rating = Math.min(5, Math.max(1, Math.round(Number(review.rating) || 5)));
+
+        const card = document.createElement("article");
+        card.className = "review-card";
+        card.setAttribute("data-rating", String(rating));
+
+        const head = document.createElement("div");
+        head.className = "review-card-head";
+
+        const meta = document.createElement("div");
+        meta.className = "reviewer-meta";
+
+        const avatar = document.createElement("span");
+        avatar.className = "reviewer-avatar";
+        avatar.setAttribute("aria-hidden", "true");
+        avatar.textContent = (review.name.trim().charAt(0) || "G").toUpperCase();
+
+        const nameWrap = document.createElement("div");
+        const nameEl = document.createElement("h2");
+        nameEl.className = "reviewer-name";
+        nameEl.textContent = review.name.trim();
+
+        const dateEl = document.createElement("p");
+        dateEl.className = "review-date";
+        dateEl.textContent = review.date || "Verified Visitor";
+
+        nameWrap.appendChild(nameEl);
+        nameWrap.appendChild(dateEl);
+        meta.appendChild(avatar);
+        meta.appendChild(nameWrap);
+
+        const starsEl = document.createElement("div");
+        starsEl.className = "review-stars";
+        starsEl.setAttribute("aria-label", `${rating} out of 5 stars`);
+
+        for (let i = 1; i <= 5; i += 1) {
+          const starSpan = document.createElement("span");
+          starSpan.textContent = "\u2605";
+          if (i > rating) {
+            starSpan.className = "star-dim";
+          }
+          starsEl.appendChild(starSpan);
+        }
+
+        head.appendChild(meta);
+        head.appendChild(starsEl);
+
+        const body = document.createElement("p");
+        body.className = "review-body";
+        body.textContent = review.text.trim();
+
+        card.appendChild(head);
+        card.appendChild(body);
+        return card;
+      }
+
+      function updateSummary(reviews) {
+        const count = reviews.length;
+        const totalScore = reviews.reduce((sum, item) => sum + Number(item.rating), 0);
+        const average = count > 0 ? totalScore / count : 0;
+
+        if (avgEl) {
+          avgEl.textContent = average.toFixed(1);
+        }
+        if (totalCountEl) {
+          totalCountEl.textContent = `Based on ${count} ${count === 1 ? "review" : "reviews"}`;
+        }
+        if (summaryStarsEl) {
+          const rounded = Math.round(average);
+          summaryStarsEl.textContent = "\u2605".repeat(rounded) + "\u2606".repeat(5 - rounded);
+        }
+      }
+
+      function applyFilter() {
+        const cards = Array.from(reviewsGrid.querySelectorAll(".review-card"));
+        let visibleCount = 0;
+
+        cards.forEach((card) => {
+          const rating = Number(card.getAttribute("data-rating"));
+          let matches = true;
+
+          if (activeFilter === "5") {
+            matches = rating === 5;
+          } else if (activeFilter === "4") {
+            matches = rating === 4;
+          } else if (activeFilter === "3-or-less") {
+            matches = rating <= 3;
+          }
+
+          card.hidden = !matches;
+          if (matches) {
+            visibleCount += 1;
+          }
+        });
+
+        filterTabs.forEach((tab) => {
+          const isMatch = tab.getAttribute("data-rating-filter") === activeFilter;
+          tab.classList.toggle("is-active", isMatch);
+          tab.setAttribute("aria-pressed", String(isMatch));
+        });
+
+        if (visibleCountEl) {
+          visibleCountEl.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? "review" : "reviews"}`;
+        }
+        if (emptyState) {
+          emptyState.hidden = visibleCount > 0;
+        }
+      }
+
+      function renderReviews() {
+        const allReviews = getAllReviews();
+        reviewsGrid.innerHTML = "";
+        allReviews.forEach((review) => {
+          reviewsGrid.appendChild(createReviewCard(review));
+        });
+        updateSummary(allReviews);
+        applyFilter();
+      }
+
+      openFormBtn.addEventListener("click", () => {
+        if (formPanel.hidden) {
+          openForm();
+        } else {
+          closeForm();
+        }
+      });
+
+      cancelFormBtn.addEventListener("click", closeForm);
+
+      starButtons.forEach((btn) => {
+        const val = Number(btn.getAttribute("data-rating"));
+        btn.addEventListener("mouseenter", () => paintStars(val));
+        btn.addEventListener("mouseleave", () => paintStars(selectedRating));
+        btn.addEventListener("click", () => setSelectedRating(val));
+      });
+
+      nameInput.addEventListener("input", () => {
+        if (nameInput.value.trim()) {
+          nameInput.classList.remove("is-invalid");
+          if (errorName) errorName.textContent = "";
+        }
+      });
+
+      textInput.addEventListener("input", () => {
+        if (textInput.value.trim()) {
+          textInput.classList.remove("is-invalid");
+          if (errorText) errorText.textContent = "";
+        }
+      });
+
+      filterTabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeFilter = tab.getAttribute("data-rating-filter") || "all";
+          applyFilter();
+        });
+      });
+
+      reviewForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        clearValidation();
+
+        const name = nameInput.value.trim();
+        const text = textInput.value.trim();
+        let isValid = true;
+
+        if (!name) {
+          nameInput.classList.add("is-invalid");
+          if (errorName) errorName.textContent = "Please enter your name.";
+          isValid = false;
+        }
+
+        if (selectedRating < 1 || selectedRating > 5) {
+          starPicker.classList.add("is-invalid");
+          if (errorRating) errorRating.textContent = "Please choose a star rating from 1 to 5.";
+          isValid = false;
+        }
+
+        if (!text) {
+          textInput.classList.add("is-invalid");
+          if (errorText) errorText.textContent = "Please write a short review before submitting.";
+          isValid = false;
+        }
+
+        if (!isValid) return;
+
+        const formattedDate = new Date().toLocaleDateString("en-US", {
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        });
+
+        submittedReviews.unshift({
+          name,
+          rating: selectedRating,
+          date: formattedDate,
+          text
+        });
+        saveStoredReviews(submittedReviews);
+
+        activeFilter = "all";
+        closeForm();
+        renderReviews();
+        showToast(`Thank you, ${name}! Your review has been added.`);
+      });
+
+      renderReviews();
+    })();
+  </script>
+</body>
+</html>
