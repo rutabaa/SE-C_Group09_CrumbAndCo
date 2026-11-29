@@ -1,0 +1,34 @@
+
+  Subpages in pages/ (styled with Downloads/SE-C_Group09_CrumbAndCo/css/crumb-pages.css)
+
+  7. Downloads/SE-C_Group09_CrumbAndCo/pages/offers.html (Special Offers):
+      • Dynamically renders 3 offer cards from SPECIAL_OFFERS in Downloads/SE-C_Group09_CrumbAndCo/js/offers.js: 20%
+      OFF Celebration Cakes (CAKE20), Buy 1 Get 1 Morning Butter Croissants (BOGOAM), and 15% OFF Artisan Sourdough &
+      Loaf Box (LOAF15).
+      • Provides keyword search, filter buttons (All Offers, % Off, Buy 1 Get 1, Saved), a Discount Preview
+      calculator (computing regular total, savings, and final price by quantity), and browser-persisted Saved Offers
+      (localStorage keys crumbAndCoSavedOffers and crumbAndCoSelectedOffer) with a header saved count badge.
+  8. Downloads/SE-C_Group09_CrumbAndCo/pages/contact.html (Contact Us):
+      • Left panel lists bakery phone, email (hello@crumbandco.com), location (24 Roseberry Lane, F-7 Markaz,
+      Islamabad), and opening hours.
+      • Right panel provides a Get in touch form (name, email, message) controlled by
+      Downloads/SE-C_Group09_CrumbAndCo/js/contact.js with live + submit-time validation, a live character counter
+      (10 character minimum), a dismissible local confirmation banner, and status toasts (no external network
+      submission).
+  9. Downloads/SE-C_Group09_CrumbAndCo/pages/login.html (Login & Account):
+      • Implements a 4-state authentication flow plus an account profile view in
+      Downloads/SE-C_Group09_CrumbAndCo/js/auth.js backed by localStorage (crumbAndCoUsers, crumbAndCoActiveUser):
+          • State 1 (Login): Email/password validation with show/hide password toggle and pre-seeded demo credentials
+          (baker@crumbandco.com / crumb123).
+          • State 2 (Login Successful): Confirmation view linking to the account profile or Special Offers.
+          • State 3 (Incorrect Password / Error): Error state with Try Again and Create an Account actions.
+          • State 4 (Register): Validates full name, unique email, and 6+ character password, then saves and signs in
+          the new user.
+          • Account View: Displays member name, email, saved offers count (read from crumbAndCoSavedOffers), and Log
+          Out, while syncing the navbar Login / Account (<FirstName>) link and header account pill across pages/*.
+
+
+
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+>
+────────────────────────
