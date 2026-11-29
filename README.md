@@ -41,3 +41,9 @@ Crumb & Co. - Home Bakery Website
 | Abeera Malik (26i3115) | Developed Pastries, Breads and Custom Orders pages |
 
 
+
+## Website Information
+
+- Website Title: Crumb & Co.
+- Theme: Home Bakery
+
