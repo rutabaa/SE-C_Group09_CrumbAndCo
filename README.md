@@ -1,12 +1,20 @@
-# \#SE-C\_Group09\_CrumbAndCo
+﻿# SE-C_Group09_CrumbAndCo
 
-Crumb \& Co. – Bakery Website | Introduction to ICT Project
 
-\## Feedback Form
 
-\[Google Feedback Form](https://docs.google.com/forms/d/e/1FAIpQLSdrsX6cd-pwkPb7eFo6MdjSSpbldT7IHunWCfWD2cMk\_ITt4Q/viewform?usp=publish-editor)
+Crumb & Co. - Home Bakery Website
 
-\## Feature Table
+
+
+## Feedback Form
+
+
+
+[Google Feedback Form](https://docs.google.com/forms/d/e/1FAIpQLSdrsX6cd-pwkPb7eFo6MdjSSpbldT7IHunWCfWD2cMk_ITt4Q/viewform?usp=publish-editor)
+
+
+
+## Feature Table
 
 
 
@@ -20,7 +28,9 @@ Crumb \& Co. – Bakery Website | Introduction to ICT Project
 
 | Custom Orders | Order Management | custom-orders.html | 26i3115 |
 
-\## Contribution Table
+
+
+## Contribution Table
 
 
 
@@ -29,4 +39,5 @@ Crumb \& Co. – Bakery Website | Introduction to ICT Project
 |---|---|
 
 | Abeera Malik (26i3115) | Developed Pastries, Breads and Custom Orders pages |
+
 
