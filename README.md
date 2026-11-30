@@ -3,6 +3,7 @@
 
 
 Crumb & Co. - Home Bakery Website
+https://rutabaa.github.io/SE-C_Group09_CrumbAndCo/
 
 
 
@@ -72,4 +73,5 @@ Crumb & Co. - Home Bakery Website
 
 - Website Title: Crumb & Co.
 - Theme: Home Bakery
+- https://rutabaa.github.io/SE-C_Group09_CrumbAndCo/
 
