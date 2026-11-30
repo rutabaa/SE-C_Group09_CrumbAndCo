@@ -28,6 +28,12 @@ Crumb & Co. - Home Bakery Website
 
 | Custom Orders | Order Management | custom-orders.html | 26i3115 |
 
+| Dynamic Shopping Cart & Promo Code | State & Memory / Logic & Calculation | cart.html | 26i-3123 |
+
+| Multi-Field Checkout Form & Validation | Forms & Input | checkout.html | 26i-3123 |
+
+| Live 4-Step Order Status Tracker | Data & Display / Interaction | track-order.html | 26i-3123 |
+
 
 
 ## Contribution Table
@@ -40,7 +46,7 @@ Crumb & Co. - Home Bakery Website
 
 | Abeera Malik (26i3115) | Developed Pastries, Breads and Custom Orders pages |
 
-
+| Mohammad Abdullah Khalid (26i-3123) | Built cart.html, checkout.html, and track-order.html |
 
 ## Website Information
 
