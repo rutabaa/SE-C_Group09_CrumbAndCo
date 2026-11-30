@@ -2,7 +2,7 @@
   'use strict';
 
   const STORAGE_KEYS = {
-    CART: 'crumbAndCo_cart',
+    CART: 'crumbAndCoCart',
     PROMO: 'crumbAndCo_promo',
     SUMMARY: 'crumbAndCo_orderSummary',
     ORDERS: 'crumbAndCo_orders'

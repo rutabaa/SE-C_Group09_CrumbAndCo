@@ -2,7 +2,7 @@
   'use strict';
 
   const STORAGE_KEYS = {
-    CART: 'crumbAndCo_cart',
+    CART: 'crumbAndCoCart',
     PROMO: 'crumbAndCo_promo',
     SUMMARY: 'crumbAndCo_orderSummary'
   };
@@ -147,11 +147,11 @@
     }
     const price = Number(rawItem.price);
     const quantity = parseInt(rawItem.quantity, 10);
-    if (!rawItem.id || !rawItem.name || !Number.isFinite(price) || price < 0) {
+    if (!rawItem.name || !Number.isFinite(price) || price < 0) {
       return null;
     }
     return {
-      id: String(rawItem.id),
+      id: String(rawItem.id || rawItem.name.toLowerCase().replace(/[^a-z0-9]+/g, '-')),
       name: String(rawItem.name),
       category: rawItem.category ? String(rawItem.category) : 'Bakery Fresh',
       price: price,
